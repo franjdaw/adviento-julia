@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset="utf-8"><title>subir</title><p id="s">Preparando archivos…</p>
+<script>
+const archivos = ["index.html","styles.css","app.js","data.js","README.md","fotos/dia2.jpg","fotos/dia10.jpg","fotos/dia15.jpg","fotos/dia19.jpg","fotos/dia20.jpg"];
+(async () => {
+  const out = [];
+  for (const a of archivos) {
+    const r = await fetch(a + "?v=" + Date.now());
+    out.push({ name: a, type: r.headers.get("content-type") || "", buf: await r.arrayBuffer() });
+  }
+  if (window.opener) window.opener.postMessage({ tipo: "archivos-adviento", out }, "https://github.com");
+  document.getElementById("s").textContent = "Enviados " + out.length + " archivos. Ya puedes cerrar esta pestaña.";
+})();
+</script>
