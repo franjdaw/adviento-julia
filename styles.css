@@ -362,3 +362,33 @@ body[data-pantalla="stories"] .btn-musica { display: none; }
 @keyframes inv-brillo { 0%, 100% { box-shadow: 0 0 12px rgba(255, 138, 61, .35); } 50% { box-shadow: 0 0 30px rgba(255, 90, 110, .7); } }
 @keyframes inv-aparecer { from { opacity: 0; transform: translateY(16px); } }
 @media (prefers-reduced-motion: reduce) { .invitacion * { animation: none !important; transition: none !important; } }
+
+/* Noche estrellada de la invitación */
+.inv-carta { position: relative; overflow: hidden; color: #ffeede;
+  background: radial-gradient(circle at 50% 0, #7a2a3f, #3a0d24 55%, #170616); }
+.inv-carta > :not(.inv-cielo) { position: relative; z-index: 1; }
+.inv-carta > .inv-cielo { position: absolute; inset: 0; z-index: 0; pointer-events: none; animation: none; }
+.inv-cielo i { position: absolute; font-style: normal; }
+.inv-estrella { width: 3px; height: 3px; border-radius: 50%; background: #ffe9b8; box-shadow: 0 0 6px #ffd27a;
+  animation: inv-titilar 2.4s ease-in-out infinite; }
+.inv-sube { bottom: -30px; opacity: 0; animation: inv-subir linear infinite; }
+.inv-fugaz { top: 8%; left: 110%; width: 90px; height: 2px; background: linear-gradient(90deg, #fff, transparent);
+  transform: rotate(-25deg); animation: inv-fugaz 5s ease-in infinite 2s; }
+.inv-polaroids { display: flex; justify-content: center; margin: 4px 0 16px; }
+.inv-polaroids img { width: 34%; aspect-ratio: 3 / 4; object-fit: cover; margin: 0 -8px; background: #fff;
+  padding: 5px 5px 18px; border-radius: 4px; box-shadow: 0 8px 18px rgba(0, 0, 0, .5); transform: rotate(-8deg); }
+.inv-polaroids img:nth-child(2) { transform: translateY(-8px) rotate(2deg); z-index: 1; }
+.inv-polaroids img:nth-child(3) { transform: rotate(9deg); }
+.inv-carta .vale-tag { color: #ffc9a3; }
+.inv-carta .inv-titulo { font-size: 1.8rem; color: transparent;
+  background: linear-gradient(100deg, #ffd9a0 20%, #fff 40%, #ff9a56 60%, #ffd9a0 80%); background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  animation: inv-aparecer .9s ease .5s both, inv-dorado 4s linear infinite; }
+.inv-cuenta { display: flex; justify-content: center; gap: 8px; margin: 12px 0 4px; }
+.inv-cuenta span { min-width: 58px; padding: 8px 4px; border-radius: 12px; font-size: .7rem;
+  background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 210, 150, .4); }
+.inv-cuenta b { display: block; font-family: "Playfair Display", serif; font-size: 1.4rem; color: #ffd9a0; }
+@keyframes inv-titilar { 50% { opacity: .2; transform: scale(.6); } }
+@keyframes inv-subir { 15% { opacity: .7; } 100% { transform: translateY(-900px) rotate(25deg); opacity: 0; } }
+@keyframes inv-fugaz { 0% { transform: translate(0, 0) rotate(-25deg); } 30%, 100% { transform: translate(-650px, 300px) rotate(-25deg); } }
+@keyframes inv-dorado { to { background-position: -250% 0; } }

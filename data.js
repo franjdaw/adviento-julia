@@ -107,6 +107,8 @@ const DIAS = [
       cuando: "Sábado 26 de diciembre · 21:00",
       direccion: "Calle Portillo, 56 · Jódar (Jaén)",
       mapa: "Calle Portillo 56, 23500 Jódar, Jaén",
+      inicio: "2026-12-26T21:00:00+01:00",
+      fotos: ["fotos/dia10.jpg", "fotos/dia15.jpg", "fotos/dia20.jpg"],
       respuesta: "¡Sí! El sábado a las 21:00 estoy en la calle Portillo 🧡"
     } }
 ];

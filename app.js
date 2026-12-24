@@ -179,18 +179,45 @@
         <span class="inv-sobre-papel"><span class="inv-sobre-solapa"></span><span class="inv-sobre-sello">🧡</span></span>
         <span class="inv-sobre-texto">Hay algo más para ti… tócalo</span>
       </button>
-      <div class="inv-carta" hidden>
+      <div class="inv-carta" data-inicio="${esc(inv.inicio)}" hidden>
+        <div class="inv-cielo" aria-hidden="true">${cieloHTML()}</div>
+        <div class="inv-polaroids">${(inv.fotos || []).map((f) => `<img src="${esc(f)}" alt="" onerror="this.remove()">`).join("")}</div>
         <span class="inv-corazon">🧡</span>
         <span class="vale-tag">Tienes una invitación</span>
         <em class="inv-titulo">¿Quedas conmigo, mi amor?</em>
         <strong>${esc(inv.cuando)}</strong>
         <p>${esc(inv.direccion)}</p>
+        <div class="inv-cuenta" aria-label="Cuenta atrás"></div>
         <iframe title="Mapa" src="https://www.google.com/maps?q=${destino}&output=embed"></iframe>
         <p class="inv-espera">Allí te espero ✨</p>
         <a class="btn-dorado" href="${wa}" target="_blank" rel="noopener">Confirmar por WhatsApp 🧡</a>
         <a class="como-llegar" href="https://www.google.com/maps/dir/?api=1&destination=${destino}" target="_blank" rel="noopener">Cómo llegar</a>
       </div>
     </div>`;
+  }
+
+  function cieloHTML() {
+    const R = Math.random;
+    let html = "";
+    for (let i = 0; i < 45; i++)
+      html += `<i class="inv-estrella" style="left:${R() * 100}%;top:${R() * 100}%;animation-delay:${R() * 3}s"></i>`;
+    for (let i = 0; i < 12; i++)
+      html += `<i class="inv-sube" style="left:${R() * 92}%;font-size:${10 + R() * 16}px;animation-duration:${7 + R() * 7}s;animation-delay:${-R() * 12}s">🧡</i>`;
+    return html + `<i class="inv-fugaz"></i>`;
+  }
+
+  function cuentaAtras(carta) {
+    const caja = carta.querySelector(".inv-cuenta");
+    const fin = new Date(carta.dataset.inicio).getTime();
+    (function paso() {
+      if (!carta.isConnected) return;
+      let s = Math.floor((fin - Date.now()) / 1000);
+      if (s <= 0) { caja.innerHTML = `<p>Es la hora. Te estoy esperando 🧡</p>`; return; }
+      const partes = [[Math.floor(s / 86400), "días"], [Math.floor(s / 3600) % 24, "horas"],
+        [Math.floor(s / 60) % 60, "min"], [s % 60, "seg"]];
+      caja.innerHTML = partes.map(([n, t]) => `<span><b>${n}</b>${t}</span>`).join("");
+      setTimeout(paso, 1000);
+    })();
   }
 
   function petalos(n) {
@@ -220,6 +247,7 @@
       const carta = sobre.nextElementSibling;
       sobre.hidden = true;
       carta.hidden = false;
+      cuentaAtras(carta);
       carta.scrollIntoView({ behavior: "smooth", block: "start" });
       petalos(70);
       fuegos(5);
@@ -240,6 +268,12 @@
   document.addEventListener("click", (e) => {
     const sobre = e.target.closest(".inv-sobre");
     if (sobre) { abrirSobre(sobre); return; }
+    const confirmar = e.target.closest(".inv-carta .btn-dorado");
+    if (confirmar) { // sin return ni preventDefault: el enlace abre WhatsApp
+      explosionEn(confirmar, 30, 160);
+      petalos(50);
+      fuegos(4);
+    }
     const canjear = e.target.closest(".btn-canjear");
     if (canjear) {
       const d = Number(canjear.dataset.vale);
