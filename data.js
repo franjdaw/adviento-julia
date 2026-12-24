@@ -102,7 +102,13 @@ const DIAS = [
 
   // Solo aparece el 25 de diciembre: 15 meses juntos
   { dia: 25, tipo: "frase", titulo: "15 meses",
-    texto: "Hoy hace 15 meses del 25 de septiembre. 456 días contigo.\n\nFeliz Navidad y feliz mesiversario, mi amor. 🧡\n\nNuestro corazón siempre ha sido naranja, y así va a seguir.\n\nY a ver si para el próximo ya tenemos canción." }
+    texto: "Hoy hace 15 meses del 25 de septiembre. 456 días contigo.\n\nFeliz Navidad y feliz mesiversario, mi amor. 🧡\n\nNuestro corazón siempre ha sido naranja, y así va a seguir.\n\nY a ver si para el próximo ya tenemos canción.",
+    invitacion: {
+      cuando: "Sábado 26 de diciembre · 21:00",
+      direccion: "Calle Portillo, 56 · Jódar (Jaén)",
+      mapa: "Calle Portillo 56, 23500 Jódar, Jaén",
+      respuesta: "¡Sí! El sábado a las 21:00 estoy en la calle Portillo 🧡"
+    } }
 ];
 
 /* =========================================================

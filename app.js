@@ -167,7 +167,21 @@
     }
 
     if (item.texto) html += `<p class="texto">${esc(item.texto)}</p>`;
+    if (item.invitacion) html += invitacionHTML(item.invitacion);
     return html;
+  }
+
+  function invitacionHTML(inv) {
+    const destino = encodeURIComponent(inv.mapa);
+    const wa = `https://wa.me/${CONFIG.whatsapp || ""}?text=${encodeURIComponent(inv.respuesta)}`;
+    return `<div class="invitacion">
+      <span class="vale-tag">Tienes una invitación</span>
+      <strong>${esc(inv.cuando)}</strong>
+      <p>${esc(inv.direccion)}</p>
+      <iframe title="Mapa" loading="lazy" src="https://www.google.com/maps?q=${destino}&output=embed"></iframe>
+      <a class="btn-dorado" href="${wa}" target="_blank" rel="noopener">Confirmar por WhatsApp 🧡</a>
+      <a class="como-llegar" href="https://www.google.com/maps/dir/?api=1&destination=${destino}" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>`;
   }
 
   function promesaHTML(item, conTitulo) {

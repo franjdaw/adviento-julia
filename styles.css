@@ -325,3 +325,10 @@ body[data-pantalla="stories"] .btn-musica { display: none; }
 .sobre-texto { margin-top: 1.4rem; padding: 1.2rem; border-radius: 14px; background: #fff8f0; border-left: 4px solid #ff8a3d; }
 .sobre-texto .vale-tag { color: #d4501a; }
 .sobre-texto.aparece { animation: aparecer .5s ease both; }
+
+/* ---------- Invitación del día 25 ---------- */
+.invitacion { margin-top: 20px; text-align: center; }
+.invitacion strong { display: block; margin: 6px 0; font-size: 1.1rem; }
+.invitacion iframe { width: 100%; height: 220px; border: 0; border-radius: 14px; margin: 12px 0; }
+.invitacion .btn-dorado { display: inline-block; text-decoration: none; }
+.invitacion .como-llegar { display: block; margin-top: 12px; color: inherit; }
