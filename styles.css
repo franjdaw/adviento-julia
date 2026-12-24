@@ -327,8 +327,38 @@ body[data-pantalla="stories"] .btn-musica { display: none; }
 .sobre-texto.aparece { animation: aparecer .5s ease both; }
 
 /* ---------- Invitación del día 25 ---------- */
-.invitacion { margin-top: 20px; text-align: center; }
-.invitacion strong { display: block; margin: 6px 0; font-size: 1.1rem; }
-.invitacion iframe { width: 100%; height: 220px; border: 0; border-radius: 14px; margin: 12px 0; }
+.invitacion { margin-top: 24px; text-align: center; }
+.invitacion [hidden] { display: none; }
+.inv-sobre { display: block; width: 100%; background: none; border: 0; cursor: pointer; color: inherit; font: inherit; }
+.inv-sobre-papel { display: block; position: relative; width: 210px; height: 130px; margin: 0 auto; border-radius: 12px;
+  background: linear-gradient(160deg, #ffb26b, #e8621d); box-shadow: 0 12px 30px rgba(212, 80, 26, .45);
+  perspective: 600px; animation: inv-flotar 2.6s ease-in-out infinite; }
+.inv-sobre-solapa { position: absolute; inset: 0 0 auto 0; height: 78px; background: linear-gradient(#d4501a, #f07a30);
+  clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .8s ease; }
+.inv-sobre-sello { position: absolute; left: 50%; top: 52px; width: 48px; height: 48px; margin-left: -24px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 22px; background: #7a1530; animation: inv-latido 1.3s ease-in-out infinite; }
+.inv-sobre.abierto .inv-sobre-solapa { transform: rotateX(180deg); }
+.inv-sobre.abierto .inv-sobre-sello { opacity: 0; transition: opacity .3s; }
+.inv-sobre-texto { display: block; margin-top: 14px; font-style: italic; }
+.inv-carta { padding: 22px 14px; border-radius: 20px; background: linear-gradient(170deg, #fff3e6, #ffdfd0 60%, #ffd2d8);
+  color: #5a1022; animation: inv-brillo 2.4s ease-in-out infinite; }
+.inv-carta > * { animation: inv-aparecer .9s ease both; }
+.inv-carta > :nth-child(2) { animation-delay: .2s; }
+.inv-carta > :nth-child(3) { animation-delay: .5s; }
+.inv-carta > :nth-child(4) { animation-delay: .9s; }
+.inv-carta > :nth-child(5) { animation-delay: 1.2s; }
+.inv-carta > :nth-child(n+6) { animation-delay: 1.5s; }
+.inv-carta > .inv-corazon { display: block; font-size: 42px; animation: inv-latido 1.3s ease-in-out infinite; }
+.inv-titulo { display: block; margin: 8px 0 14px; font-family: "Playfair Display", serif; font-size: 1.6rem; color: #c2410c; }
+.inv-carta strong { display: block; margin-bottom: 4px; font-size: 1.1rem; }
+.inv-carta iframe { width: 100%; height: 220px; border: 3px solid #fff; border-radius: 16px; margin: 12px 0;
+  box-shadow: 0 8px 20px rgba(90, 16, 34, .2); }
+.inv-espera { font-family: "Playfair Display", serif; font-style: italic; margin-bottom: 14px; }
 .invitacion .btn-dorado { display: inline-block; text-decoration: none; }
-.invitacion .como-llegar { display: block; margin-top: 12px; color: inherit; }
+.invitacion .como-llegar { display: block; margin-top: 14px; color: inherit; }
+.petalo { border-radius: 80% 0 80% 0; background: linear-gradient(135deg, #ff9a56, #d92f55); }
+@keyframes inv-flotar { 50% { transform: translateY(-7px); } }
+@keyframes inv-latido { 15% { transform: scale(1.18); } 30% { transform: scale(1); } 45% { transform: scale(1.12); } }
+@keyframes inv-brillo { 0%, 100% { box-shadow: 0 0 12px rgba(255, 138, 61, .35); } 50% { box-shadow: 0 0 30px rgba(255, 90, 110, .7); } }
+@keyframes inv-aparecer { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { .invitacion * { animation: none !important; transition: none !important; } }

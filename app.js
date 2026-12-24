@@ -175,13 +175,55 @@
     const destino = encodeURIComponent(inv.mapa);
     const wa = `https://wa.me/${CONFIG.whatsapp || ""}?text=${encodeURIComponent(inv.respuesta)}`;
     return `<div class="invitacion">
-      <span class="vale-tag">Tienes una invitación</span>
-      <strong>${esc(inv.cuando)}</strong>
-      <p>${esc(inv.direccion)}</p>
-      <iframe title="Mapa" loading="lazy" src="https://www.google.com/maps?q=${destino}&output=embed"></iframe>
-      <a class="btn-dorado" href="${wa}" target="_blank" rel="noopener">Confirmar por WhatsApp 🧡</a>
-      <a class="como-llegar" href="https://www.google.com/maps/dir/?api=1&destination=${destino}" target="_blank" rel="noopener">Cómo llegar</a>
+      <button type="button" class="inv-sobre">
+        <span class="inv-sobre-papel"><span class="inv-sobre-solapa"></span><span class="inv-sobre-sello">🧡</span></span>
+        <span class="inv-sobre-texto">Hay algo más para ti… tócalo</span>
+      </button>
+      <div class="inv-carta" hidden>
+        <span class="inv-corazon">🧡</span>
+        <span class="vale-tag">Tienes una invitación</span>
+        <em class="inv-titulo">¿Quedas conmigo, mi amor?</em>
+        <strong>${esc(inv.cuando)}</strong>
+        <p>${esc(inv.direccion)}</p>
+        <iframe title="Mapa" src="https://www.google.com/maps?q=${destino}&output=embed"></iframe>
+        <p class="inv-espera">Allí te espero ✨</p>
+        <a class="btn-dorado" href="${wa}" target="_blank" rel="noopener">Confirmar por WhatsApp 🧡</a>
+        <a class="como-llegar" href="https://www.google.com/maps/dir/?api=1&destination=${destino}" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
     </div>`;
+  }
+
+  function petalos(n) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cont = $("#confeti");
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement("span");
+      const dur = 4 + Math.random() * 3, espera = Math.random() * 3;
+      s.className = "cae petalo";
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.setProperty("--dx", Math.random() * 240 - 120 + "px");
+      s.style.setProperty("--rot", Math.random() * 900 - 450 + "deg");
+      s.style.width = s.style.height = 10 + Math.random() * 12 + "px";
+      s.style.animationDuration = dur + "s";
+      s.style.animationDelay = espera + "s";
+      cont.appendChild(s);
+      setTimeout(() => s.remove(), (dur + espera) * 1000);
+    }
+  }
+
+  function abrirSobre(sobre) {
+    if (sobre.classList.contains("abierto")) return;
+    sobre.classList.add("abierto");
+    explosionEn(sobre, 28, 150);
+    setTimeout(() => {
+      if (!sobre.isConnected) return;
+      const carta = sobre.nextElementSibling;
+      sobre.hidden = true;
+      carta.hidden = false;
+      carta.scrollIntoView({ behavior: "smooth", block: "start" });
+      petalos(70);
+      fuegos(5);
+    }, 900);
   }
 
   function promesaHTML(item, conTitulo) {
@@ -196,6 +238,8 @@
 
   /* ---------- Interacciones dentro de las tarjetas ---------- */
   document.addEventListener("click", (e) => {
+    const sobre = e.target.closest(".inv-sobre");
+    if (sobre) { abrirSobre(sobre); return; }
     const canjear = e.target.closest(".btn-canjear");
     if (canjear) {
       const d = Number(canjear.dataset.vale);
